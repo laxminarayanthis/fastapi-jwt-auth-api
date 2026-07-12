@@ -61,9 +61,13 @@ async def update_current_user(
 async def get_all_users(
     skip: int = 0,
     limit: int = 100,
-    current_user: User = Depends(get_current_active_user),
+    # current_user: User = Depends(get_current_active_user),
     db: Session = Depends(get_db)
 ):
     users = db.query(User).offset(skip).limit(limit).all()
+    return users
+
+
+
     
     
