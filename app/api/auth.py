@@ -29,7 +29,7 @@ router = APIRouter(prefix='/auth', tags=['authentication'])
 
 
 @router.post('/register', response_model=UserResponse, status_code=status.HTTP_201_CREATED)
-async def register_user(user_date: UserCreate, db: Session = Depends(get_db)):
+def register_user(user_date: UserCreate, db: Session = Depends(get_db)):
     existing_user = db.query(User).filter(
         (User.email == user_date.email) | (User.username == user_date.username)
     ).first()
@@ -62,7 +62,7 @@ async def register_user(user_date: UserCreate, db: Session = Depends(get_db)):
         
         
 @router.post("/login", response_model=Token)
-async def login_form(
+def login_form(
     form_data: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db)
 ):
@@ -96,5 +96,5 @@ async def login_form(
     
     
 @router.post('/logout')
-async def logout(current_user: User = Depends(get_current_user)):
+def logout(current_user: User = Depends(get_current_user)):
     return {'message': "Successfully logged out"}

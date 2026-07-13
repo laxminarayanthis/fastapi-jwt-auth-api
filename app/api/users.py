@@ -11,12 +11,12 @@ from ..dependencies.auth import get_current_user, get_current_active_user
 router = APIRouter(prefix="/users", tags=['users'])
 
 @router.get("/me", response_model=UserResponse)
-async def get_current_user_info(current_user: User = Depends(get_current_active_user)):
+def get_current_user_info(current_user: User = Depends(get_current_active_user)):
     return current_user
 
 
 @router.put("/me", response_model=UserResponse)
-async def update_current_user(
+def update_current_user(
     user_update: UserUpdate, 
     current_user: User = Depends(get_current_active_user),
     db: Session = Depends(get_db)
@@ -58,7 +58,7 @@ async def update_current_user(
 
 
 @router.get("/", response_model=List[UserResponse])
-async def get_all_users(
+def get_all_users(
     skip: int = 0,
     limit: int = 100,
     # current_user: User = Depends(get_current_active_user),

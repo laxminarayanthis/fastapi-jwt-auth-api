@@ -26,7 +26,7 @@ app.include_router(auth.router, prefix="/api/v1")
 app.include_router(users.router, prefix="/api/v1")
 
 @app.get("/")
-async def root():
+def root():
     return {
         "message": "FastAPI JWT Authentication API",
         "version": "1.0.0",
@@ -35,5 +35,5 @@ async def root():
     
     
 @app.get("/health")
-async def health_check():
+def health_check():
     return {'status': 'healthy'}
